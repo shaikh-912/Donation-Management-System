@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en" th:replace="~{base :: parent(~{::#main})}">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Request Help | DMS</title>
+  <link rel="stylesheet" th:href="@{/css/output.css}">
+</head>
+
+<body class="min-h-screen bg-slate-100 flex flex-col">
+<div id="main" class="flex flex-col min-h-screen bg-gradient-to-br from-emerald-50 via-white to-emerald-100">
+
+  <!-- Header -->
+  <header class="bg-white/80 backdrop-blur border-b sticky top-0 z-10">
+    <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+      
+      <div class="flex items-center gap-3">
+        <div class="h-11 w-11 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-bold shadow-md">
+          DM
+        </div>
+        <div>
+          <h1 class="font-semibold text-slate-900 text-lg">Donation Management</h1>
+          <p class="text-xs text-slate-500">Needy Support Portal</p>
+        </div>
+      </div>
+
+      <span class="hidden sm:inline text-sm text-slate-500">
+        Support • Transparency • Trust
+      </span>
+
+    </div>
+  </header>
+
+
+  <!-- Main Section -->
+  <main class="flex-1 flex items-center justify-center px-4 py-16">
+
+    <div class="w-full max-w-2xl bg-white/80 backdrop-blur-xl border border-white/40 shadow-2xl rounded-3xl p-10 text-center transition hover:shadow-emerald-200">
+
+      <!-- Pending Alert -->
+      <div th:if="${needy != null and needy.status != null and needy.status.name() == 'PENDING'}"
+           class="mb-6 p-4 rounded-xl bg-yellow-50 border border-yellow-300 text-yellow-800 font-medium">
+        ⏳ Your request is under review. <br class="hidden sm:block">
+        Please wait for admin approval.
+      </div>
+      <!-- Approved Success Alert -->
+<div th:if="${needy != null and needy.status != null and needy.status.name() == 'APPROVED'}"
+     class="mb-6 p-4 rounded-xl bg-green-50 border border-green-300 text-green-800 font-medium">
+
+  🎉 Your request has been approved! <br class="hidden sm:block">
+  Donors can now view and support your request.
+
+</div>
+<!-- Rejected Alert -->
+<div th:if="${needy != null and needy.status != null and needy.status.name() == 'REJECTED'}"
+     class="mb-6 p-4 rounded-xl bg-red-50 border border-red-300 text-red-800 font-medium">
+
+  ❌ Your request was not approved. <br class="hidden sm:block">
+  Please review your details and try again.
+
+</div>
+
+
+      <!-- Badge -->
+      <span class="inline-block mb-4 rounded-full bg-emerald-100 px-4 py-1 text-xs font-semibold text-emerald-700 tracking-wide">
+        Safe • Verified • Confidential
+      </span>
+
+      <!-- Heading -->
+      <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 mb-4 leading-tight">
+        Need Help? <span class="text-emerald-600">We’re Here for You</span>
+      </h2>
+
+      <!-- Description -->
+      <p class="text-slate-600 text-sm sm:text-base mb-8 leading-relaxed">
+        Request support for medical treatment, education fees, food, shelter,
+        or emergency needs. Our team carefully reviews every submission and
+        connects verified donors to those who truly need help.
+      </p>
+
+      <!-- CTA Button -->
+      <a
+        data-th-href="@{'postNeed'}"
+        th:if="${needy == null or needy.status.name() != 'PENDING'}"
+        class="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-600 px-8 py-3 text-sm font-semibold text-white shadow-lg hover:bg-emerald-700 hover:scale-105 active:scale-95 transition-all duration-300"
+      >
+        ✍️ Fill Need Details
+      </a>
+
+      <!-- Small Note -->
+      <p class="mt-6 text-xs text-slate-500">
+        Takes only 2–3 minutes to submit
+      </p>
+
+    </div>
+
+  </main>
+
+
+  <!-- Footer -->
+  <footer class="bg-white/70 backdrop-blur border-t py-5 text-center text-xs text-slate-500">
+    © 2026 Donation Management System • Built with Care
+  </footer>
+
+</div>
+
+</body>
+</html>

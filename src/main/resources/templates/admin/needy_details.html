@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{base :: parent(~{::#main})}">
+<head>
+    <title>Needy Full Details</title>
+</head>
+
+<body class="bg-gradient-to-br from-indigo-100 via-blue-100 to-purple-200 min-h-screen py-10">
+
+<div id="main" class="max-w-6xl mx-auto bg-white shadow-2xl rounded-3xl p-10">
+
+    <!-- HEADER -->
+    <div class="flex justify-between items-center mb-10">
+        <h1 class="text-3xl font-bold text-gray-800">Needy Application Details</h1>
+
+        <!-- STATUS BADGE -->
+        <div th:switch="${needy.status.name()}">
+            <span th:case="'PENDING'"
+                  class="px-5 py-2 rounded-full bg-yellow-100 text-yellow-800 font-semibold">
+                ⏳ Pending
+            </span>
+            <span th:case="'APPROVED'"
+                  class="px-5 py-2 rounded-full bg-green-100 text-green-800 font-semibold">
+                ✅ Approved
+            </span>
+            <span th:case="'REJECTED'"
+                  class="px-5 py-2 rounded-full bg-red-100 text-red-800 font-semibold">
+                ❌ Rejected
+            </span>
+        </div>
+    </div>
+
+    <!-- ================= PERSONAL INFO ================= -->
+    <section class="mb-10">
+        <h2 class="text-xl font-semibold text-indigo-600 border-b pb-2 mb-4">Personal Verification</h2>
+
+        <div class="grid md:grid-cols-2 gap-6">
+            <p><strong>Full Name:</strong> <span th:text="${needy.fullName}"></span></p>
+            <p><strong>Date of Birth:</strong> <span th:text="${needy.dateOfBirth}"></span></p>
+            <p><strong>Government ID:</strong> <span th:text="${needy.governmentIdNumber}"></span></p>
+            <p><strong>Mobile:</strong> <span th:text="${needy.mobileNumber}"></span></p>
+            <p><strong>Submitted By User:</strong> <span th:text="${needy.user.name}"></span></p>
+            <p><strong>User Email:</strong> <span th:text="${needy.user.email}"></span></p>
+        </div>
+    </section>
+
+    <!-- ================= REQUEST DETAILS ================= -->
+    <section class="mb-10">
+        <h2 class="text-xl font-semibold text-indigo-600 border-b pb-2 mb-4">Request Details</h2>
+
+        <div class="grid md:grid-cols-2 gap-6">
+            <p><strong>Title:</strong> <span th:text="${needy.title}"></span></p>
+            <p><strong>Category:</strong> <span th:text="${needy.category}"></span></p>
+            <p><strong>Amount Required:</strong> ₹ <span th:text="${needy.amountRequired}"></span></p>
+            <p><strong>Deadline:</strong> <span th:text="${needy.deadlineDate}"></span></p>
+            <p class="md:col-span-2">
+                <strong>Description:</strong><br>
+                <span th:text="${needy.description}"></span>
+            </p>
+        </div>
+    </section>
+
+    <!-- ================= FINANCIAL INFO ================= -->
+    <section class="mb-10">
+        <h2 class="text-xl font-semibold text-indigo-600 border-b pb-2 mb-4">Financial Information</h2>
+
+        <div class="grid md:grid-cols-2 gap-6">
+            <p><strong>Monthly Income:</strong> ₹ <span th:text="${needy.monthlyIncome}"></span></p>
+            <p><strong>Employment Status:</strong> <span th:text="${needy.employmentStatus}"></span></p>
+            <p><strong>Family Members:</strong> <span th:text="${needy.familyMembers}"></span></p>
+        </div>
+    </section>
+
+    <!-- ================= PAYMENT DETAILS ================= -->
+    <section class="mb-10">
+        <h2 class="text-xl font-semibold text-indigo-600 border-b pb-2 mb-4">Payment Details</h2>
+
+        <div class="grid md:grid-cols-2 gap-6">
+            <p><strong>UPI ID:</strong> <span th:text="${needy.upiID}"></span></p>
+            <p><strong>UPI Holder Name:</strong> <span th:text="${needy.upiHolderName}"></span></p>
+            <p><strong>Account Holder:</strong> <span th:text="${needy.accountHolderName}"></span></p>
+            <p><strong>Bank Name:</strong> <span th:text="${needy.bankName}"></span></p>
+            <p><strong>Account Number:</strong> <span th:text="${needy.accountNumber}"></span></p>
+            <p><strong>IFSC Code:</strong> <span th:text="${needy.ifscCode}"></span></p>
+        </div>
+    </section>
+
+    <!-- ================= DOCUMENTS ================= -->
+    <section class="mb-10">
+        <h2 class="text-xl font-semibold text-indigo-600 border-b pb-2 mb-6">Uploaded Documents</h2>
+
+        <div class="grid md:grid-cols-2 gap-8">
+
+            <!-- ID Proof -->
+            <div class="bg-gray-50 p-6 rounded-xl shadow">
+                <h3 class="font-semibold mb-3">ID Proof</h3>
+
+               <img th:if="${needy.idProofFile != null}"
+                th:src="@{'/UploadProof/IdProof/' + ${needy.idProofFile}}"
+                class="rounded-lg shadow-md w-full h-64 object-cover"/>
+
+                <p th:if="${needy.idProofFile == null}" class="text-gray-500">
+                    Not uploaded
+                </p>
+            </div>
+
+            <!-- Supporting Doc -->
+            <div class="bg-gray-50 p-6 rounded-xl shadow">
+                <h3 class="font-semibold mb-3">Supporting Document</h3>
+
+               <img th:if="${needy.supportingDocument != null}"
+                th:src="@{'/UploadProof/SuportingDoc/' + ${needy.supportingDocument}}"
+                class="rounded-lg shadow-md w-full h-64 object-cover"/>
+
+                <p th:if="${needy.supportingDocument == null}" class="text-gray-500">
+                    Not uploaded
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ================= ADMIN REMARK ================= -->
+    <section class="mb-10">
+        <h2 class="text-xl font-semibold text-indigo-600 border-b pb-2 mb-4">Admin Remark</h2>
+        <p th:text="${needy.adminRemark}" class="text-gray-700"></p>
+    </section>
+
+    <!-- ================= AUDIT INFO ================= -->
+    <section class="mb-10">
+        <h2 class="text-xl font-semibold text-indigo-600 border-b pb-2 mb-4">Audit Information</h2>
+
+        <div class="grid md:grid-cols-2 gap-6">
+            <p><strong>Created At:</strong> <span th:text="${needy.createdAt}"></span></p>
+            <p><strong>Last Updated:</strong> <span th:text="${needy.updatedAt}"></span></p>
+        </div>
+    </section>
+
+    <!-- BACK BUTTON -->
+    <div class="text-center mt-8">
+        <a href="/admin/dashboard"
+           class="px-6 py-3 bg-indigo-600 text-white rounded-xl shadow hover:bg-indigo-700 transition">
+            ⬅ Back to Dashboard
+        </a>
+    </div>
+
+</div>
+
+</body>
+</html>

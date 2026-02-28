@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en" th:replace="~{base :: parent(~{::#main})}">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DMS - Donation Management System</title>
+
+    <!-- Tailwind Output -->
+    <!-- <link rel="stylesheet" th:href="@{/css/output.css}"> -->
+</head>
+
+<body class="bg-gray-50">
+<div id="main">
+    <!-- Navbar -->
+    <nav class="bg-white shadow-md sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
+            <a href="/" class="text-2xl font-bold text-blue-600">DMS</a>
+
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex space-x-6">
+                <a th:href="@{'/home'}" class="text-gray-700 hover:text-blue-600">Home</a>
+                <a th:href="@{'/request'}" class="text-gray-700 hover:text-blue-600">Requests</a>
+                <a th:href="@{'/beneficiary/create'}" class="text-gray-700 hover:text-blue-600">Post Need</a>
+                <a th:href="@{'/login'}" class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700">Login</a>
+                <a th:href="@{'/signup'}" class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700">Signup</a>
+            </div>
+
+            <!-- Mobile Hamburger Button -->
+            <div class="md:hidden">
+                <button id="mobile-menu-button" class="text-gray-700 focus:outline-none">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2"
+                        viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden px-4 pb-4">
+            <a th:href="@{'/home'}" class="block py-2 text-gray-700 hover:text-blue-600">Home</a>
+            <a th:href="@{'/request'}" class="block py-2 text-gray-700 hover:text-blue-600">Requests</a>
+            <a th:href="@{'/beneficiary/create'}" class="block py-2 text-gray-700 hover:text-blue-600">Post Need</a>
+            <a th:href="@{'/login'}" class="block py-2 px-4 bg-blue-600 text-white rounded-lg hover:bg-blue-700 mt-2">Login</a>
+            <a th:href="@{'/signup'}" class="block py-2 px-4 bg-blue-600 text-white rounded-lg hover:bg-blue-700 mt-2">Signup</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="bg-white py-20">
+        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 items-center gap-10">
+            <div>
+                <h1 class="text-4xl md:text-5xl font-bold text-gray-900 leading-tight">
+                    Connecting <span class="text-blue-600">Donors</span> directly with  
+                    <span class="text-green-600">People in Need</span>
+                </h1>
+
+                <p class="text-gray-700 mt-4 text-lg">
+                    Our platform allows donors to directly support individuals who need help—no middlemen, no delays.
+                </p>
+
+                <div class="mt-8 flex flex-col sm:flex-row sm:space-x-4 space-y-4 sm:space-y-0">
+                    <a href="/requests"
+                       class="px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 text-center">
+                       View Requests
+                    </a>
+
+                    <a th:href="@{'Needy/postNeed'}"
+                       class="px-6 py-3 bg-gray-200 text-gray-800 rounded-lg hover:bg-gray-300 text-center">
+                       Post a Need
+                    </a>
+                </div>
+            </div>
+
+            <div>
+                <img src="https://cdn-icons-png.flaticon.com/512/3063/3063826.png"
+                     class="w-80 mx-auto drop-shadow-xl">
+            </div>
+        </div>
+    </section>
+
+    <!-- Active Requests Section -->
+    <section class="py-16 bg-gray-100">
+        <div class="max-w-7xl mx-auto px-6">
+            <h2 class="text-3xl font-bold mb-8 text-gray-800">People Who Need Help</h2>
+
+            <div class="grid sm:grid-cols-2 md:grid-cols-3 gap-8">
+
+                <!-- Loop Requests (Thymeleaf) -->
+                <div th:each="req : ${requests}"
+                     class="bg-white shadow-md rounded-xl p-5 hover:shadow-lg transition">
+
+                    <h3 class="text-xl font-bold text-gray-900" 
+                        th:text="${req.title}">Medical Help Needed</h3>
+
+                    <p class="text-gray-700 mt-2 line-clamp-2" 
+                       th:text="${req.description}">
+                        Description goes here...
+                    </p>
+
+                    <div class="mt-4">
+                        <p class="text-sm text-gray-600">
+                            Needed: <span class="font-semibold text-green-700"
+                             th:text="'₹' + ${req.requestedAmount}">₹5000</span>
+                        </p>
+                        <p class="text-sm text-gray-600">
+                            Raised: <span class="font-semibold text-blue-600"
+                             th:text="'₹' + ${req.collectedAmount}">₹1200</span>
+                        </p>
+                    </div>
+
+                    <a th:href="@{'/request/' + ${req.id}}"
+                       class="mt-5 inline-block w-full text-center bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700">
+                        View Details
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-6 mt-10">
+        <div class="text-center">
+            <p>Donation Management System © 2025. All Rights Reserved.</p>
+        </div>
+    </footer>
+</div>
+    <!-- Mobile Menu Script -->
+    <script>
+        const btn = document.getElementById('mobile-menu-button');
+        const menu = document.getElementById('mobile-menu');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+    </script>
+
+</body>
+</html>
